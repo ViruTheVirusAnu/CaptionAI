@@ -1,0 +1,8 @@
+opencv-python
+moviepy
+openai
+python-dotenv
+streamlit
+pillow
+ffmpeg-python
+openai-whisper

@@ -1,0 +1,12 @@
+import { motion } from 'framer-motion'
+import { Flame, Mountain, Sun, Tornado, Waves, WavesLadder } from 'lucide-react'
+import { SectionHeading, reveal } from './ui'
+const disasters = [
+  [Waves, 'Flood', 'Map water spread, vulnerable zones, and evacuation priorities.', 'from-blue-500/20 to-cyan-500/5', 'text-cyan-400'],
+  [WavesLadder, 'Earthquake', 'Model structural risk, aftershocks, and critical service disruption.', 'from-violet-500/20 to-indigo-500/5', 'text-violet-400'],
+  [Tornado, 'Cyclone', 'Forecast wind corridors, storm surge, and regional exposure.', 'from-sky-500/20 to-blue-500/5', 'text-sky-400'],
+  [Flame, 'Wildfire', 'Predict fire movement, smoke impact, and containment options.', 'from-orange-500/20 to-red-500/5', 'text-orange-400'],
+  [Mountain, 'Landslide', 'Identify terrain failure, access risks, and exposed communities.', 'from-amber-500/20 to-yellow-500/5', 'text-amber-400'],
+  [Sun, 'Heatwave', 'Assess health risk, power demand, and urban heat concentration.', 'from-rose-500/20 to-orange-500/5', 'text-rose-400'],
+] as const
+export default function DisasterGrid() { return <section id="about" className="relative border-y border-white/[.05] bg-[#050b1c] py-24 sm:py-32"><div className="section-shell"><SectionHeading label="Scenario library" title={<>Intelligence for every <span className="text-blue-400">critical event</span></>} copy="Simulate high-impact hazards with specialist models built for the way each disaster unfolds." /><div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{disasters.map(([Icon, title, copy, gradient, color], i) => <motion.article key={title} {...reveal} transition={{ delay: (i % 3) * .08, duration: .55 }} whileHover={{ y: -6, scale: 1.01 }} className={`glass group relative overflow-hidden rounded-2xl bg-gradient-to-br ${gradient} p-6 shadow-lg shadow-black/10 transition hover:border-white/20 hover:shadow-[0_25px_70px_rgba(59,130,246,.12)]`}><div className={`mb-8 grid h-12 w-12 place-items-center rounded-xl border border-white/10 bg-black/20 ${color} transition duration-300 group-hover:rotate-3 group-hover:scale-110`}><Icon size={24} /></div><h3 className="text-lg font-semibold text-white">{title}</h3><p className="mt-2 text-sm leading-6 text-slate-400">{copy}</p><div className="absolute -bottom-12 -right-12 h-28 w-28 rounded-full bg-current opacity-0 blur-3xl transition group-hover:opacity-10" /></motion.article>)}</div></div></section> }

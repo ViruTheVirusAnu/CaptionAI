@@ -1,0 +1,53 @@
+{
+  "video": {
+    "title": "Demo clip",
+    "status": "Captions synced"
+  },
+  "styles": ["Formal", "Sarcastic", "Humorous Tech", "Humorous Non-Tech"],
+  "captions": {
+    "Formal": [
+      { "time": "00:02", "text": "Welcome to a faster workflow for generating production-ready captions." },
+      { "time": "00:08", "text": "CaptionAI identifies speech, scene context, and timing in one pass." },
+      { "time": "00:14", "text": "Each caption is aligned to the video timeline for smooth playback." },
+      { "time": "00:22", "text": "Export subtitles or transcripts in the format your team needs." }
+    ],
+    "Sarcastic": [
+      { "time": "00:02", "text": "Yes, the AI watched the video so you can avoid typing every sentence." },
+      { "time": "00:08", "text": "It found the words, matched the timing, and somehow kept its calendar clear." },
+      { "time": "00:14", "text": "The timeline is synchronized, because chaos was not on the product roadmap." },
+      { "time": "00:22", "text": "Download the file and pretend captioning was always this painless." }
+    ],
+    "Humorous Tech": [
+      { "time": "00:02", "text": "Booting caption pipeline with suspiciously calm confidence." },
+      { "time": "00:08", "text": "Frames parsed, audio decoded, vibes compiled without warnings." },
+      { "time": "00:14", "text": "Timestamps locked in like a well-behaved event loop." },
+      { "time": "00:22", "text": "Export complete. Ship it before someone opens another ticket." }
+    ],
+    "Humorous Non-Tech": [
+      { "time": "00:02", "text": "Your video talks. CaptionAI politely writes everything down." },
+      { "time": "00:08", "text": "It notices what is happening and keeps the captions right on beat." },
+      { "time": "00:14", "text": "No pausing, rewinding, or bargaining with tiny timeline handles." },
+      { "time": "00:22", "text": "Pick a format, download it, and carry on with your day." }
+    ]
+  },
+  "exports": [
+    {
+      "title": "SRT",
+      "action": "Download Subtitle",
+      "description": "Universal subtitle format with precise sequence timing.",
+      "icon": "subtitles"
+    },
+    {
+      "title": "VTT",
+      "action": "Download Subtitle",
+      "description": "Web-ready captions for players, courses, and demos.",
+      "icon": "captions"
+    },
+    {
+      "title": "TXT",
+      "action": "Download Transcript",
+      "description": "Clean transcript for notes, search, and repurposing.",
+      "icon": "fileText"
+    }
+  ]
+}

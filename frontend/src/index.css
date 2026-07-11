@@ -1,0 +1,22 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root { color-scheme: light; font-family: Inter, ui-sans-serif, system-ui, sans-serif; background: #FAFAFC; }
+html { scroll-behavior: smooth; }
+body { margin: 0; min-width: 320px; min-height: 100vh; overflow-x: hidden; background: #FAFAFC; color: #111827; }
+button, a { -webkit-tap-highlight-color: transparent; }
+button { font: inherit; }
+::selection { background: rgba(109,93,246,.18); color: #111827; }
+
+* { scrollbar-width: thin; scrollbar-color: #D1D5DB transparent; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #D1D5DB; border: 3px solid transparent; border-radius: 999px; background-clip: content-box; }
+
+@layer components {
+  .section-shell { @apply mx-auto w-full max-w-7xl px-5 sm:px-8 lg:px-10; }
+}
+
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
