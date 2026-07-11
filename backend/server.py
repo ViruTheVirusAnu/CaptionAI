@@ -10,9 +10,13 @@ from main import run_pipeline
 app = FastAPI(title="Video Caption API")
 
 
+# Allow frontend development servers to communicate with backend
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=[
+        "http://127.0.0.1:5173",
+        "http://localhost:5173",
+    ],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -34,9 +38,9 @@ async def home():
 async def upload_video(
     file: UploadFile = File(...)
 ):
-    filename = file.filename or "uploaded_video.mp4"
-
-    save_path = UPLOAD_FOLDER / filename
+    save_path = UPLOAD_FOLDER / (
+        file.filename or "uploaded_video.mp4"
+    )
 
     with open(save_path, "wb") as buffer:
         shutil.copyfileobj(

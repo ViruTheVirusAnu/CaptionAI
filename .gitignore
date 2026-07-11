@@ -1,0 +1,40 @@
+# Environment variables and secrets
+.env
+.env.local
+.env.*
+!.env.example
+
+# Python virtual environments and cache
+venv/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Backend generated files
+backend/videos/
+backend/frames/
+backend/audio/
+backend/outputs/
+
+# Node dependencies and build output
+node_modules/
+frontend/node_modules/
+dist/
+frontend/dist/
+
+# npm cache
+.npm-cache/
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/

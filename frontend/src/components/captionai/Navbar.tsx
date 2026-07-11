@@ -1,13 +1,14 @@
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowUpRight, Menu, Upload, Video, X } from "lucide-react";
+import { Menu, Upload, Video, X } from "lucide-react";
 import { useEffect, useState } from "react";
 
 const links = [
   ["Features", "features"],
   ["Workflow", "workflow"],
   ["Demo", "demo"],
-  ["GitHub", "github"],
 ];
+
+const GITHUB_URL = "https://github.com/ViruTheVirusAnu/CaptionAI";
 
 const go = (id: string) =>
   document.getElementById(id)?.scrollIntoView({
@@ -23,6 +24,7 @@ export function Navbar() {
     onScroll();
 
     window.addEventListener("scroll", onScroll);
+
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
@@ -35,7 +37,7 @@ export function Navbar() {
       }`}
     >
       <div className="mx-auto flex h-20 w-full max-w-7xl items-center justify-between px-5 sm:px-8 lg:px-10">
-        
+
         {/* Logo */}
         <button
           onClick={() => go("top")}
@@ -52,6 +54,7 @@ export function Navbar() {
 
         {/* Desktop Navigation */}
         <nav className="hidden items-center gap-8 md:flex">
+
           {links.map(([label, id]) => (
             <button
               key={id}
@@ -62,21 +65,33 @@ export function Navbar() {
             </button>
           ))}
 
+          {/* GitHub Repository Link */}
+          <a
+            href={GITHUB_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-sm font-medium text-gray-600 transition hover:text-violet-600"
+          >
+            GitHub
+          </a>
+
           <motion.button
             whileHover={{ scale: 1.03 }}
             whileTap={{ scale: 0.97 }}
-            onClick={() => go("upload")}
+            onClick={() => go("video-upload")}
             className="flex shrink-0 items-center gap-2 rounded-xl bg-violet-600 px-5 py-3 text-sm font-semibold text-white shadow-lg transition hover:bg-violet-700"
           >
             <Upload size={17} />
             Get Started
           </motion.button>
+
         </nav>
 
         {/* Mobile Menu Button */}
         <button
           onClick={() => setOpen(!open)}
           className="grid h-10 w-10 place-items-center rounded-lg border border-gray-200 bg-white md:hidden"
+          aria-label="Toggle navigation menu"
         >
           {open ? <X size={20} /> : <Menu size={20} />}
         </button>
@@ -103,9 +118,20 @@ export function Navbar() {
               </button>
             ))}
 
+            {/* Mobile GitHub Repository Link */}
+            <a
+              href={GITHUB_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => setOpen(false)}
+              className="block w-full py-4 text-left text-gray-700"
+            >
+              GitHub
+            </a>
+
             <button
               onClick={() => {
-                go("upload");
+                go("video-upload");
                 setOpen(false);
               }}
               className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-violet-600 px-5 py-3 font-semibold text-white"
